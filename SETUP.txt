@@ -1,0 +1,132 @@
+====================================================================
+                      NotchVoice - Setup Guide
+====================================================================
+
+NotchVoice is a free, lightweight Windows voice dictation app with a
+MacBook-style top screen notch, Groq Whisper speech-to-text,
+AI grammar & self-correction cleanup, OpenRouter fallback, and
+lossless clipboard pasting (keeps images & prior text intact).
+
+
+--------------------------------------------------------------------
+1. REQUIREMENTS
+--------------------------------------------------------------------
+- Windows 10 or Windows 11 (64-bit)
+- Python 3.11 or newer  (https://www.python.org/downloads/)
+  * During Python install, check: "Add python.exe to PATH"
+- A free Groq API key   (https://console.groq.com/keys)
+- Optional: OpenRouter API key for fallback
+  (https://openrouter.ai/keys)
+
+
+--------------------------------------------------------------------
+2. QUICK SETUP (RUN FROM SOURCE)
+--------------------------------------------------------------------
+Open PowerShell inside the NotchVoice folder and run:
+
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+
+(Optional) Copy the sample env file and add your key(s):
+
+    copy .env.example .env
+
+Open .env in Notepad and replace the placeholder values:
+
+    GROQ_API_KEY=gsk_your_real_key_here
+    OPENROUTER_API_KEY=sk-or-your_optional_key_here
+
+NOTE: You can also leave .env empty and enter your keys directly
+inside the NotchVoice Settings window (recommended).
+
+Start NotchVoice:
+
+    python main.py
+
+
+--------------------------------------------------------------------
+3. BUILD A STANDALONE .EXE (OPTIONAL)
+--------------------------------------------------------------------
+To build a single NotchVoice.exe that runs without Python:
+
+    pip install pyinstaller
+    python build_exe.py
+
+Output file:
+    dist\NotchVoice.exe
+
+If you use a .env file with the EXE, place it next to the EXE as:
+    dist\NotchVoice.env
+
+
+--------------------------------------------------------------------
+4. FIRST-TIME CONFIGURATION
+--------------------------------------------------------------------
+1. Look at the top-center of your screen for the small obsidian notch.
+2. Click the notch (or right-click the tray icon -> Settings).
+3. Go to the "AI & Models" tab:
+   - Paste your Groq API key (and optional OpenRouter key).
+   - Click "Test API Keys" to verify both show OK.
+   - Choose a Style Preset: Natural, Concise, Formal, or Raw.
+4. Go to the "General" tab:
+   - Click the Hotkey field and press your combo (e.g., Ctrl+Space
+     or Ctrl+Alt+Space).
+   - Pick Trigger Mode:
+       * Hold   - hold hotkey to speak, release to paste
+       * Toggle - press once to start, press again to stop
+   - Keep Paste Method on "Clipboard" (preserves pasted images!).
+   - Optionally turn on "Launch automatically with Windows".
+5. Go to the "Dictionary & Recent" tab:
+   - Add custom names, brands, or technical terms (comma or
+     newline separated) so Whisper and cleanup spell them right.
+6. Click "Save Changes".
+
+
+--------------------------------------------------------------------
+5. HOW TO USE
+--------------------------------------------------------------------
+- Start/stop speaking : Press your hotkey (default: Ctrl+Alt+Space)
+- Cancel recording    : Press Esc while recording
+- Change style quickly: Right-click the notch -> Style
+- Re-copy recent text : Right-click the notch -> Recent (Copy)
+- Move the notch      : Drag it left/right along the top edge
+- Re-center notch     : Right-click the notch -> Center Notch
+- Quit NotchVoice     : Right-click the notch -> Exit
+
+Self-correction example:
+  You say : "today is 22-11-2026, no no, 22-12-2026"
+  Output  : "Today is 22-12-2026."
+
+Multi-part dictation:
+  Speak in chunks — NotchVoice preserves pasted images and earlier
+  text in CMD, Windows Terminal, OpenCode, VS Code, browsers, etc.,
+  and automatically adds a space between parts.
+
+
+--------------------------------------------------------------------
+6. WHERE SETTINGS & LOGS ARE STORED
+--------------------------------------------------------------------
+- Settings : %APPDATA%\NotchVoice\settings.json
+- Logs     : NotchVoice_error.log (next to main.py or NotchVoice.exe)
+
+
+--------------------------------------------------------------------
+7. TROUBLESHOOTING
+--------------------------------------------------------------------
+- Hotkey doesn't trigger in an Admin window:
+  Windows blocks non-admin apps from receiving keys inside elevated
+  (Administrator) apps. Run NotchVoice as Administrator if needed.
+
+- PowerShell blocks Activate.ps1:
+  Run once:
+      Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+
+- API key errors or cleanup fallback:
+  Open Settings -> AI & Models -> "Test API Keys" and check
+  NotchVoice_error.log for details.
+
+- Verify everything works with the built-in checks:
+      python test_regression.py
+
+====================================================================
