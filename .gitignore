@@ -1,0 +1,30 @@
+# Secrets & environment files (NEVER commit real API keys!)
+.env
+*.env
+!.env.example
+
+# Build outputs & PyInstaller artifacts
+dist/
+build/
+*.spec
+*.exe
+
+# Logs & temporary files
+*.log
+*.tmp
+*.wav
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Internal design drafts / OS / editor noise
+docs/superpowers/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
